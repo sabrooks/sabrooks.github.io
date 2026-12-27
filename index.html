@@ -13,9 +13,9 @@
 
 <header class="wrap masthead">
   <p><strong>Steve Brooks, PE</strong> <span class="role">Electrical Engineer</span></p>
-  <nav aria-label="Primary">
-    <a href="#work">Selected work</a>
+  <nav aria-label="Profiles">
     <a href="https://github.com/sabrooks">GitHub</a>
+    <a href="https://www.linkedin.com/in/steve-brooks-6-fingers/">LinkedIn</a>
   </nav>
 </header>
 
@@ -23,84 +23,87 @@
   <section class="intro">
     <h1>I automate power system studies and use operating data to find what needs to change.</h1>
     <p>I’m a licensed electrical engineer with a background in utility planning, protection, and machine learning. I write Python to extend engineering software, analyze equipment and waveform data, and test solutions for data centers and the grid.</p>
-    <p class="actions">
-      <a class="primary" href="#work">Explore five studies</a>
-      <a href="https://github.com/sabrooks" aria-label="View GitHub profile">View GitHub</a>
-    </p>
   </section>
 
-  <section id="work" class="featured" aria-labelledby="featured-title">
-    <div class="featured-text">
-      <p class="tag">Automated design review · Python / IFC / OpenDSS</p>
-      <h2 id="featured-title">What did a transformer upgrade fix, and what did it put at risk?</h2>
-      <p>I built a workflow that compares building model revisions and reruns electrical studies. In a 12 MW data center model, increasing T1 from 3 to 4 MVA cleared the overload. It also pushed available fault current above the assumed 65 kA switchboard rating.</p>
-      <p>I compared two ways to address the issue and flagged the missing equipment ratings for verification.</p>
-      <p class="links">
-        <a class="primary" href="https://github.com/sabrooks/bim-to-grid/blob/main/report.md">Read the design review</a>
-        <a href="https://github.com/sabrooks/bim-to-grid" aria-label="View code for the automated design review">View code</a>
-      </p>
-    </div>
-    <figure>
-      <img class="chart" src="assets/t1-tradeoff.svg" width="520" height="344" alt="T1 secondary, before and after the upgrade. Transformer loading falls from 102.0%, over the 100% study limit, to 76.5%, within it. Available fault current rises from 54.8 kA, within the assumed 65 kA rating, to 70.0 kA, over it.">
-      <table class="chart-table">
-        <thead>
-          <tr><th scope="col">T1 secondary</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Study limit</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Transformer loading</th><td class="over">102.0% <span>Over limit</span></td><td>76.5%</td><td>100%</td></tr>
-          <tr><th scope="row">Available fault current</th><td>54.8 kA</td><td class="over">70.0 kA <span>Over limit</span></td><td>65 kA <span>assumed</span></td></tr>
-        </tbody>
-      </table>
-      <figcaption>Synthetic electrical design · 480 V bus · Actual switchboard rating unverified.</figcaption>
-    </figure>
-  </section>
-
-  <section class="more" aria-labelledby="more-title">
-    <h2 id="more-title">Four more studies</h2>
-    <div class="grid">
-      <article>
-        <h3>Did the UPS hold through the sag?</h3>
-        <p class="tag">Disturbance analysis · COMTRADE / Python</p>
-        <p>I reconstructed feeder trips and UPS response from recorded waveforms. Two synthetic events showed the same battery signal. One UPS output held at 1.00 pu. The other fell to 0.72 pu. I also tested where the classifier struggles on field records.</p>
-        <p class="links">
-          <a class="primary" href="https://github.com/sabrooks/dc-disturbance/blob/main/report.md">Read the event analysis</a>
-          <a href="https://github.com/sabrooks/dc-disturbance" aria-label="View code for the disturbance analysis">View code</a>
-        </p>
-      </article>
-      <article>
-        <h3>Can scheduling reduce grid impacts from AI training?</h3>
-        <p class="tag">Time-series analysis · GPU power traces / Monte Carlo</p>
-        <p>I scaled measured GPU power traces to a modeled 100 MW campus. In one workload scenario, staggering job starts by two seconds met the 5 MW/s ramp target in 95 of 100 simulations without a battery.</p>
-        <p class="links">
-          <a class="primary" href="https://github.com/sabrooks/dc-load-grid#1-engineering-summary">Read the grid impact study</a>
-          <a href="https://github.com/sabrooks/dc-load-grid/tree/main/src" aria-label="View code for the grid impact study">View code</a>
-        </p>
-      </article>
-      <article>
-        <h3>Can a 10 MW data hall survive a single outage?</h3>
-        <p class="tag">Reliability · Automated N−1 analysis / OpenDSS</p>
-        <p>I tested single outages across both power paths and traced the capacity limit to one power distribution unit. Replacing it with a 5.5 MVA unit raised modeled capacity under N−1 conditions from 8.82 to 10.78 MW.</p>
-        <p class="links">
-          <a class="primary" href="https://github.com/sabrooks/dc-contingency/blob/main/report.md">Read the contingency study</a>
-          <a href="https://github.com/sabrooks/dc-contingency" aria-label="View code for the contingency study">View code</a>
-        </p>
-      </article>
-      <article>
-        <h3>Will the right breaker trip first?</h3>
-        <p class="tag">Protection · Short-circuit analysis / Breaker coordination</p>
-        <p>I tested how a stronger utility source affects breaker selectivity. A feeder change addressed the branch coordination issue, but the main breaker needed retiming. I compared the added timing margin against slower fault clearing.</p>
-        <p class="links">
-          <a class="primary" href="https://github.com/sabrooks/dc-protection/blob/main/report.md">Read the coordination study</a>
-          <a href="https://github.com/sabrooks/dc-protection" aria-label="View code for the coordination study">View code</a>
-        </p>
-      </article>
-    </div>
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Projects</h2>
+    <ul class="projects" role="list">
+      <li>
+        <div>
+          <h3>Automated design review</h3>
+          <p class="tag">Python / IFC / OpenDSS</p>
+        </div>
+        <div>
+          <p class="purpose">Quickly update the engineering analysis when a design changes.</p>
+          <p>In a synthetic 12 MW design, a larger transformer cleared an overload but pushed fault current above the assumed switchboard rating.</p>
+          <p class="links">
+            <a class="primary" href="https://github.com/sabrooks/bim-to-grid/blob/main/report.md">Read the design review</a>
+            <a href="https://github.com/sabrooks/bim-to-grid" aria-label="View code for automated design review">View code</a>
+          </p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Disturbance analysis</h3>
+          <p class="tag">Python / COMTRADE</p>
+        </div>
+        <div>
+          <p class="purpose">Use waveform data to see how equipment performed during a power disturbance.</p>
+          <p>Two synthetic events showed the same battery signal, but one UPS held its output and the other dropped to 0.72 pu.</p>
+          <p class="links">
+            <a class="primary" href="https://github.com/sabrooks/dc-disturbance/blob/main/report.md">Read the event analysis</a>
+            <a href="https://github.com/sabrooks/dc-disturbance" aria-label="View code for disturbance analysis">View code</a>
+          </p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Grid impact of AI training</h3>
+          <p class="tag">Python / OpenDSS / GPU power data</p>
+        </div>
+        <div>
+          <p class="purpose">Test whether job scheduling and battery storage can reduce the impact of AI training on the grid.</p>
+          <p>For a modeled 100 MW campus, staggered job starts plus a 40 MW battery met an assumed ramp limit in all 100 simulations.</p>
+          <p class="links">
+            <a class="primary" href="https://github.com/sabrooks/dc-load-grid#1-engineering-summary">Read the grid impact study</a>
+            <a href="https://github.com/sabrooks/dc-load-grid/tree/main/src" aria-label="View code for grid impact of AI training">View code</a>
+          </p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Outage and capacity analysis</h3>
+          <p class="tag">Python / OpenDSS</p>
+        </div>
+        <div>
+          <p class="purpose">Find the equipment that limits a data hall when any single component is out of service.</p>
+          <p>Replacing one power distribution unit raised modeled capacity from 8.82 to 10.78 MW, above the 10 MW target.</p>
+          <p class="links">
+            <a class="primary" href="https://github.com/sabrooks/dc-contingency/blob/main/report.md">Read the contingency study</a>
+            <a href="https://github.com/sabrooks/dc-contingency" aria-label="View code for outage and capacity analysis">View code</a>
+          </p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Protection coordination</h3>
+          <p class="tag">Python / OpenDSS / Breaker trip curves</p>
+        </div>
+        <div>
+          <p class="purpose">Check that the right breaker still trips first when the utility supply gets stronger.</p>
+          <p>In the modeled system, the fix took two changes: a different feeder breaker and a slower main breaker setting.</p>
+          <p class="links">
+            <a class="primary" href="https://github.com/sabrooks/dc-protection/blob/main/report.md">Read the coordination study</a>
+            <a href="https://github.com/sabrooks/dc-protection" aria-label="View code for protection coordination">View code</a>
+          </p>
+        </div>
+      </li>
+    </ul>
   </section>
 </main>
 
 <footer class="wrap">
-  <p class="closing">I’m interested in remote roles where I can design and analyze data center power systems and build tools that help engineering teams evaluate more options.</p>
-  <p>Steve Brooks, PE · Washington State · <a href="https://github.com/sabrooks">GitHub</a></p>
+  <p>Steve Brooks, PE · Washington State · <a href="https://github.com/sabrooks">GitHub</a> · <a href="https://www.linkedin.com/in/steve-brooks-6-fingers/">LinkedIn</a></p>
 </footer>
 </body>
 </html>
