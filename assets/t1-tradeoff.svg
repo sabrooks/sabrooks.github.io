@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 0 520 344" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#25292d">
+  <title>T1 transformer upgrade, before and after</title>
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z" fill="#646b72"/></marker></defs>
+
+  <!-- Loading: x = 30 + 12.5 * (value - 70) -->
+  <text x="30" y="18" font-size="17" font-weight="650">Transformer loading, T1</text>
+  <path d="M30 128H530M30 128v5M155 128v5M280 128v5M405 128v5M530 128v5" stroke="#b9bfc4" fill="none"/>
+  <g font-size="13" fill="#5a6168" text-anchor="middle"><text x="30" y="149" text-anchor="start">70%</text><text x="155" y="149">80%</text><text x="280" y="149">90%</text><text x="405" y="149">100%</text><text x="530" y="149">110%</text></g>
+  <path d="M405 46V128" stroke="#4a5157" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="405" y="39" text-anchor="middle" font-size="14">Study limit 100%</text>
+  <path d="M420 66H121" stroke="#646b72" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="430" cy="66" r="8" fill="#d98200" stroke="#fff" stroke-width="2"/>
+  <circle cx="111.25" cy="66" r="8" fill="#0f5a60" stroke="#fff" stroke-width="2"/>
+  <text x="420" y="94">Before <tspan font-weight="700">102.0%</tspan></text><text x="420" y="113" font-size="14">Over limit</text>
+  <text x="101" y="94">After <tspan font-weight="700">76.5%</tspan></text><text x="101" y="113" font-size="14">Within limit</text>
+
+  <!-- Fault current: x = 30 + 20 * (value - 50) -->
+  <g transform="translate(0 188)">
+  <text x="30" y="18" font-size="17" font-weight="650">Available fault current, T1 secondary</text>
+  <path d="M30 128H530M30 128v5M130 128v5M230 128v5M330 128v5M430 128v5M530 128v5" stroke="#b9bfc4" fill="none"/>
+  <g font-size="13" fill="#5a6168" text-anchor="middle"><text x="30" y="149" text-anchor="start">50 kA</text><text x="130" y="149">55 kA</text><text x="230" y="149">60 kA</text><text x="330" y="149">65 kA</text><text x="430" y="149">70 kA</text><text x="530" y="149">75 kA</text></g>
+  <path d="M330 46V128" stroke="#4a5157" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="330" y="39" text-anchor="middle" font-size="14">Assumed rating 65 kA</text>
+  <path d="M136 66H420" stroke="#646b72" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="126" cy="66" r="8" fill="#0f5a60" stroke="#fff" stroke-width="2"/>
+  <circle cx="430" cy="66" r="8" fill="#d98200" stroke="#fff" stroke-width="2"/>
+  <text x="116" y="94">Before <tspan font-weight="700">54.8 kA</tspan></text><text x="116" y="113" font-size="14">Within limit</text>
+  <text x="420" y="94">After <tspan font-weight="700">70.0 kA</tspan></text><text x="420" y="113" font-size="14">Over limit</text>
+  </g>
+</svg>

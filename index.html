@@ -1,98 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steve Brooks, PE | Power Systems Engineering &amp; Automation</title>
+<meta name="description" content="Data center power studies, protection analysis, and engineering automation using Python, OpenDSS, and electrical system data.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>SABrooks Portfolio</title>
-        <link rel="stylesheet" href="styles.css">
-    </head>
+<header class="wrap masthead">
+  <p><strong>Steve Brooks, PE</strong> <span class="role">Electrical Engineer</span></p>
+  <nav aria-label="Primary">
+    <a href="#work">Selected work</a>
+    <a href="https://github.com/sabrooks">GitHub</a>
+  </nav>
+</header>
 
-    <body>
-        <div class="hero">
-            <header>
-                <div class="container">
-                    <h1>SABROOKS.COM</h1>
-                </div>
-            </header>
-            <section id="about">
-                <img src="img/profile.png" alt="Profile Image" , width="200px">
-                <h2>I am an engineer specializing in Machine-to-Machine (M2M) data and timeseries data analysis.</h2>
-            </section>
-        </div>
-        <main>
-            <div class="skills">
-                <h2>Skills</h2>
-                <ul>
-                    <li>Time Series Data Analysis</li>
-                    <li>Machine Data</li>
-                    <li>Python</li>
-                    <li>Databases</li>
-                </ul>
-            </div>
-            <div class="experience">
-                <h2>Experience</h2>
-                <div class="job">
-                    <h3>Data Scientist</h3>
-                    <h3>System Engineer</h3>
-                </div>
+<main id="main" class="wrap" tabindex="-1">
+  <section class="intro">
+    <h1>I automate power system studies and use operating data to find what needs to change.</h1>
+    <p>I’m a licensed electrical engineer with a background in utility planning, protection, and machine learning. I write Python to extend engineering software, analyze equipment and waveform data, and test solutions for data centers and the grid.</p>
+    <p class="actions">
+      <a class="primary" href="#work">Explore five studies</a>
+      <a href="https://github.com/sabrooks" aria-label="View GitHub profile">View GitHub</a>
+    </p>
+  </section>
 
-            </div>
-            <div class="container">
-                <section id="projects">
-                    <h2>Projects</h2>
-                    <div class="project">
-                        <h3>Anomaly Detection</h3>
-                        <a href="https://github.com/sabrooks/RefrigerationAnomalyDetection">Github Link</a>
-                        <div>
-                            <p>This project is a anomaly detection pipeline for time series data of
-                                refrigerator temperatures using machine learning methods in the Scikit-Learn library. It
-                                firstdefines four classes `Wavelet`, `CompressionDistortion`, `Passthrough`, and `MSE`
-                                that are
-                                transformers
-                                to preprocess the data.
-                            </p>
-                            <p>
-                            <ul>
-                                <li>'Wavelet' class computes wavelet coefficients of the input time series data.
-                                </li>
-                                <li>`CompressionDistortion` applies Principal Component Analysis (PCA) to the wavelet
-                                    coefficients, compresses them into fewer dimensions and then reconstructs the
-                                    wavelet coefficients from the compressed data.
-                                </li>
-                                <li>`Passthrough` is a simple transformer that returns the input as it is.</li>
-                                <li>`MSE computes` the mean squared error between the original and the reconstructed
-                                    wavelet coefficients, giving a measure of the reconstruction error.
-                                </li>
-                            </ul>
-                            </p>
-                            <p>The script then builds an anomaly detection pipeline that applies these transformations
-                                sequentially to the input data. The Pipeline applies these transformations and finally,
-                                it uses a
-                                SGDClassifier to classify data points as normal or anomalous based on the mean squared
-                                error exceeding a certain threshold.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="project">
-                        <h3>Furnace Detection</h3>
-                        <p> The utility marketing team is contemplating a rebate for customers willing to upgrade their
-                            gas furnaces
-                            to more fuel-efficient models. To do so, they need to identifying which customers possess
-                            gas furnaces is
-                            a prerequisite. Gas furnaces, typically the most significant gas consumers in Pacific
-                            Northwest homes, operate primarily during cold weather. Hence, an analysis of gas
-                            consumption patterns relative to temperature can be instrumental in distinguishing customers
-                            with and without gas furnaces.
+  <section id="work" class="featured" aria-labelledby="featured-title">
+    <div class="featured-text">
+      <p class="tag">Automated design review · Python / IFC / OpenDSS</p>
+      <h2 id="featured-title">What did a transformer upgrade fix, and what did it put at risk?</h2>
+      <p>I built a workflow that compares building model revisions and reruns electrical studies. In a 12 MW data center model, increasing T1 from 3 to 4 MVA cleared the overload. It also pushed available fault current above the assumed 65 kA switchboard rating.</p>
+      <p>I compared two ways to address the issue and flagged the missing equipment ratings for verification.</p>
+      <p class="links">
+        <a class="primary" href="https://github.com/sabrooks/bim-to-grid/blob/main/report.md">Read the design review</a>
+        <a href="https://github.com/sabrooks/bim-to-grid" aria-label="View code for the automated design review">View code</a>
+      </p>
+    </div>
+    <figure>
+      <img class="chart" src="assets/t1-tradeoff.svg" width="520" height="344" alt="T1 secondary, before and after the upgrade. Transformer loading falls from 102.0%, over the 100% study limit, to 76.5%, within it. Available fault current rises from 54.8 kA, within the assumed 65 kA rating, to 70.0 kA, over it.">
+      <table class="chart-table">
+        <thead>
+          <tr><th scope="col">T1 secondary</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Study limit</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Transformer loading</th><td class="over">102.0% <span>Over limit</span></td><td>76.5%</td><td>100%</td></tr>
+          <tr><th scope="row">Available fault current</th><td>54.8 kA</td><td class="over">70.0 kA <span>Over limit</span></td><td>65 kA <span>assumed</span></td></tr>
+        </tbody>
+      </table>
+      <figcaption>Synthetic electrical design · 480 V bus · Actual switchboard rating unverified.</figcaption>
+    </figure>
+  </section>
 
-                        </p>
-                    </div>
-                </section>
-                <section>
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title">Four more studies</h2>
+    <div class="grid">
+      <article>
+        <h3>Did the UPS hold through the sag?</h3>
+        <p class="tag">Disturbance analysis · COMTRADE / Python</p>
+        <p>I reconstructed feeder trips and UPS response from recorded waveforms. Two synthetic events showed the same battery signal. One UPS output held at 1.00 pu. The other fell to 0.72 pu. I also tested where the classifier struggles on field records.</p>
+        <p class="links">
+          <a class="primary" href="https://github.com/sabrooks/dc-disturbance/blob/main/report.md">Read the event analysis</a>
+          <a href="https://github.com/sabrooks/dc-disturbance" aria-label="View code for the disturbance analysis">View code</a>
+        </p>
+      </article>
+      <article>
+        <h3>Can scheduling reduce grid impacts from AI training?</h3>
+        <p class="tag">Time-series analysis · GPU power traces / Monte Carlo</p>
+        <p>I scaled measured GPU power traces to a modeled 100 MW campus. In one workload scenario, staggering job starts by two seconds met the 5 MW/s ramp target in 95 of 100 simulations without a battery.</p>
+        <p class="links">
+          <a class="primary" href="https://github.com/sabrooks/dc-load-grid#1-engineering-summary">Read the grid impact study</a>
+          <a href="https://github.com/sabrooks/dc-load-grid/tree/main/src" aria-label="View code for the grid impact study">View code</a>
+        </p>
+      </article>
+      <article>
+        <h3>Can a 10 MW data hall survive a single outage?</h3>
+        <p class="tag">Reliability · Automated N−1 analysis / OpenDSS</p>
+        <p>I tested single outages across both power paths and traced the capacity limit to one power distribution unit. Replacing it with a 5.5 MVA unit raised modeled capacity under N−1 conditions from 8.82 to 10.78 MW.</p>
+        <p class="links">
+          <a class="primary" href="https://github.com/sabrooks/dc-contingency/blob/main/report.md">Read the contingency study</a>
+          <a href="https://github.com/sabrooks/dc-contingency" aria-label="View code for the contingency study">View code</a>
+        </p>
+      </article>
+      <article>
+        <h3>Will the right breaker trip first?</h3>
+        <p class="tag">Protection · Short-circuit analysis / Breaker coordination</p>
+        <p>I tested how a stronger utility source affects breaker selectivity. A feeder change addressed the branch coordination issue, but the main breaker needed retiming. I compared the added timing margin against slower fault clearing.</p>
+        <p class="links">
+          <a class="primary" href="https://github.com/sabrooks/dc-protection/blob/main/report.md">Read the coordination study</a>
+          <a href="https://github.com/sabrooks/dc-protection" aria-label="View code for the coordination study">View code</a>
+        </p>
+      </article>
+    </div>
+  </section>
+</main>
 
-                </section>
-            </div>
-        </main>
-    </body>
-
+<footer class="wrap">
+  <p class="closing">I’m interested in remote roles where I can design and analyze data center power systems and build tools that help engineering teams evaluate more options.</p>
+  <p>Steve Brooks, PE · Washington State · <a href="https://github.com/sabrooks">GitHub</a></p>
+</footer>
+</body>
 </html>
