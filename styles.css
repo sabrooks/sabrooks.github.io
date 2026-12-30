@@ -41,9 +41,7 @@ main:focus { outline: none; }
 h1 { font-size: 35px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
 .intro > p { max-width: 780px; margin-top: 18px; }
 
-.links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.primary { font-weight: 650; }
-.links a:not(.primary) { color: var(--muted); }
+.links a { font-weight: 650; }
 
 /* Projects */
 h2 { font-size: 28px; letter-spacing: -0.01em; margin-bottom: 20px; }
